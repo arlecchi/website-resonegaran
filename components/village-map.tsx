@@ -1,6 +1,6 @@
 "use client"
 
-import { ArrowUpRight, MapPin, Navigation } from "lucide-react"
+import { ArrowUpRight, House, MapPin, Navigation } from "lucide-react"
 import { mapLinks, usePlaces, VILLAGE } from "@/lib/places"
 import { useContent } from "@/lib/i18n"
 import { mapContent } from "@/content/map"
@@ -44,7 +44,7 @@ export function VillageMap({ selected, onSelect }: Props) {
         <ol className="map-list">
           <li>
             <button className={selected === null ? "active" : ""} onClick={() => onSelect(null)}>
-              <span>★</span>
+              <span><House size={13} strokeWidth={2.25} aria-hidden="true" /></span>
               <b>{t.villageName}</b>
               <small>{t.overview}</small>
             </button>
