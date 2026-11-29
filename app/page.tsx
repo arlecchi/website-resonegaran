@@ -4,7 +4,7 @@
 
 import { useEffect, useState } from "react"
 import { useTheme } from "next-themes"
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, CalendarDays, ChevronDown, Clock3, MapPin, Menu, Moon, Search, Sparkles, Sun, X } from "lucide-react"
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, CalendarDays, ChevronDown, Clock3, MapPin, Menu, Moon, Search, Sun, X } from "lucide-react"
 import { usePlaces } from "@/lib/places"
 import { Rich, useContent, useLanguage } from "@/lib/i18n"
 import { common, PAGES, type PageId } from "@/content/common"
@@ -96,7 +96,7 @@ export default function Page() {
             </div>
             {expanded && <div className="tour-expanded" id={`tour-itinerary-${i}`}><span className="eyebrow">{tTours.itineraryLabel}</span><ol>{t.itinerary.map((step,stepIndex)=><li key={stepIndex}>{step}</li>)}</ol></div>}
           </article>
-        })}</div><div className="tour-note"><Sparkles size={18}/><p><b>{tTours.noteBold}</b> {tTours.noteText}</p><button onClick={()=>go("info")}>{tTours.noteButton} <ArrowRight size={15}/></button></div></PageFrame>}
+        })}</div><div className="tour-note"><p><b>{tTours.noteBold}</b> {tTours.noteText}</p><button onClick={()=>go("info")}>{tTours.noteButton} <ArrowRight size={15}/></button></div></PageFrame>}
 
       {/* 05 — INFORMATION & HISTORY · text in content/info.ts */}
       {active === "info" && <PageFrame go={go} kicker={tInfo.kicker} title={tInfo.title} lead={tInfo.lead} number="05"><InfoHistory go={go}/></PageFrame>}

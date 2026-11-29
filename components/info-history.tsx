@@ -183,11 +183,10 @@ export function InfoHistory({ go }: { go: (page: PageId) => void }) {
         </div>
       </section>
 
-      {/* 8. Etiquette — kept from the original page */}
+      {/* 8. Etiquette */}
       <div className="visit-etiquette">
         <span className="eyebrow">{t.etiquetteEyebrow}</span>
         <div><h3>{t.etiquetteTitle}</h3><p>{t.etiquetteText}</p></div>
-        <span className="etiquette-mark">✳</span>
       </div>
     </>
   )

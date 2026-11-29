@@ -576,9 +576,9 @@ input,button{font-family:var(--sans)}
    ===================================================================== */
 :root{--batik-ink:#006d6f;--batik-opacity:.14;--batik-size:110px;
   /* --batik-edge: where the pattern has fully faded out; kept inside the page's side margin so text never sits on it */
-  --batik-edge:12.5%;
-  --batik-fade:linear-gradient(90deg,#000 0,rgba(0,0,0,.9) calc(var(--batik-edge)*.35),rgba(0,0,0,.55) calc(var(--batik-edge)*.65),rgba(0,0,0,.2) calc(var(--batik-edge)*.88),transparent var(--batik-edge),
-    transparent calc(100% - var(--batik-edge)),rgba(0,0,0,.2) calc(100% - var(--batik-edge)*.88),rgba(0,0,0,.55) calc(100% - var(--batik-edge)*.65),rgba(0,0,0,.9) calc(100% - var(--batik-edge)*.35),#000 100%)}
+  --batik-edge:10.5%;
+  --batik-fade:linear-gradient(90deg,#000 0,rgba(0,0,0,.8) calc(var(--batik-edge)*.25),rgba(0,0,0,.45) calc(var(--batik-edge)*.55),rgba(0,0,0,.15) calc(var(--batik-edge)*.8),transparent var(--batik-edge),
+    transparent calc(100% - var(--batik-edge)),rgba(0,0,0,.15) calc(100% - var(--batik-edge)*.8),rgba(0,0,0,.45) calc(100% - var(--batik-edge)*.55),rgba(0,0,0,.8) calc(100% - var(--batik-edge)*.25),#000 100%)}
 .dark{--batik-ink:#3dbca8;--batik-opacity:.1}
 .site-shell{position:relative;isolation:isolate}
 .site-shell::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
@@ -589,5 +589,20 @@ input,button{font-family:var(--sans)}
   -webkit-mask-composite:source-in;mask-composite:intersect}
 /* let the pattern show through the plain page sections (they matched the page colour anyway) */
 .site-shell .section-pad,.site-shell .page-content{background:transparent}
-@media(max-width:1050px){:root{--batik-edge:8.5%}}
-@media(max-width:760px){:root{--batik-size:84px;--batik-edge:6.5%}}
+@media(max-width:1050px){:root{--batik-edge:7%}}
+@media(max-width:760px){:root{--batik-size:84px;--batik-edge:4.5%}}
+
+/* "Travel gently" card — two columns on wide screens (label | title + text), one column on phones */
+.visit-etiquette{grid-template-columns:minmax(140px,180px) minmax(0,1fr);gap:14px 40px;align-items:start;padding:clamp(26px,3.5vw,40px) clamp(24px,4vw,48px)}
+.visit-etiquette>.eyebrow{grid-column:auto;padding-top:9px}
+.visit-etiquette h3{margin:0 0 12px}
+.visit-etiquette p{max-width:62ch;line-height:1.8;margin:0}
+@media(max-width:760px){.visit-etiquette{grid-template-columns:1fr;gap:10px;padding:26px 24px 28px}.visit-etiquette>.eyebrow{padding-top:0}}
+
+/* Notched phones in landscape: keep the header clear of the notch / rounded corners */
+@media(orientation:landscape) and (max-height:500px){
+  .topbar,.article-topbar{padding-left:max(5%,env(safe-area-inset-left));padding-right:max(5%,env(safe-area-inset-right))}
+}
+
+/* Tour plans note: no icon in front, so the button lines up with the text on phones */
+@media(max-width:760px){.tour-note button{margin-left:0}}

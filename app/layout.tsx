@@ -1,3 +1,4 @@
+import type { Viewport } from "next"
 import { Fraunces, Geist_Mono, Inter } from "next/font/google"
 
 import "./globals.css"
@@ -17,6 +18,10 @@ const fontMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
 })
+
+// "cover" lets the page fill the whole screen on notched phones in landscape,
+// instead of Safari adding plain coloured bars at the sides.
+export const viewport: Viewport = { viewportFit: "cover" }
 
 export default function RootLayout({
   children,
