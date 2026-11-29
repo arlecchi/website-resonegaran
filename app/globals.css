@@ -486,6 +486,9 @@ input,button{font-family:var(--sans)}
   .hero-caption{white-space:normal;flex-wrap:wrap;justify-content:center;text-align:center;width:calc(100% - 32px);row-gap:6px;font-size:10px;letter-spacing:.1em}
   .hero-caption .hero-sep{display:none}
   .hero-caption .hero-coords{flex-basis:100%}
+  /* let the hero grow with its content and reserve room for the two-line caption */
+  .hero{height:auto;min-height:min(720px,calc(100svh - 70px))}
+  .hero-content{padding-top:56px;padding-bottom:116px}
 }
 
 /* --- Footer: brand + tagline on the left, socials on one row --------- */
@@ -499,4 +502,25 @@ input,button{font-family:var(--sans)}
   .footer{grid-template-columns:1fr;grid-template-areas:"brand" "tag" "socials" "copy";row-gap:22px}
   .footer>.footer-socials{justify-self:start;align-self:start;flex-wrap:wrap;gap:10px}
   .footer-social-link{padding:9px 14px}
+}
+
+/* --- Header: never squash the logo/buttons; compact, then hamburger -- */
+.topbar>.brand,.topbar-actions{flex:none}
+.visit-button{white-space:nowrap}
+/* mid-width: drop "Plan your visit" (still reachable via Tour plans) and tighten links */
+@media(max-width:1440px){
+  .topbar{padding:0 4.5%}
+  .topbar .visit-button{display:none}
+  .nav-links{gap:20px}
+  .nav-link{letter-spacing:.08em}
+}
+/* tablet / small laptop: switch to the hamburger menu */
+@media(max-width:1180px){
+  .topbar .mobile-toggle{display:block}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;padding:12px 7% 22px;background:#f5efe3;box-shadow:0 14px 18px #1d302015;border-radius:0 0 18px 18px;grid-template-columns:1fr 1fr;gap:2px 18px}
+  .dark .nav-links{background:#142426;box-shadow:0 12px 25px #0008}
+  .nav-links.open{display:grid}
+  .nav-link{padding:13px 0;font-size:12.5px;border-bottom:1px solid #d9d0bf}
+  .dark .nav-link{border-color:#27403f}
+  .nav-link.active:after{display:none}
 }
