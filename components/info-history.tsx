@@ -1,6 +1,6 @@
 "use client"
 
-import { ArrowRight, ArrowUpRight, Bus, CircleParking, Clock3, Mail, MapPin, MessageCircle, Navigation, Sun } from "lucide-react"
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, Bus, CircleParking, Clock3, Mail, MapPin, MessageCircle, Navigation, Sun } from "lucide-react"
 import { contact, info } from "@/content/info"
 import type { PageId } from "@/content/common"
 import { Rich, useContent } from "@/lib/i18n"
@@ -8,6 +8,12 @@ import { mapLinks, VILLAGE } from "@/lib/places"
 
 // Which icon each "Good to know" card gets. Keys match `practical` in content/info.ts.
 const ICONS = { gettingHere: Bus, bestTime: Sun, hours: Clock3, parking: CircleParking }
+
+// Images for this page live in public/images/history/. Photo order matches `housePhotos` in content/info.ts.
+// Arrow per boundary row, in the order North, South, West, East (matches `boundaries` in content/info.ts).
+const BOUNDARY_ARROWS = [ArrowUp, ArrowDown, ArrowLeft, ArrowRight]
+const RW_MAP = "/images/history/terban-rw-map.png"
+const HOUSE_PHOTOS = ["/images/history/house-gables.jpg", "/images/history/house-white.jpg", "/images/history/jalan-dewi-sartika.jpg"]
 
 export function InfoHistory({ go }: { go: (page: PageId) => void }) {
   const t = useContent(info) // text for this page → edit in content/info.ts
@@ -28,7 +34,57 @@ export function InfoHistory({ go }: { go: (page: PageId) => void }) {
         </div>
       </div>
 
-      {/* 2. Timeline */}
+      {/* 2. Kampung overview — RW map + boundaries table */}
+      <section className="info-section">
+        <div className="info-head">
+          <span className="eyebrow">{t.overviewEyebrow}</span>
+          <h3><Rich text={t.overviewTitle} /></h3>
+        </div>
+        <div className="overview-layout">
+          <figure className="route-map-poster overview-map">
+            <a href={RW_MAP} target="_blank" rel="noopener noreferrer">
+              <img src={RW_MAP} alt={t.mapAlt} />
+            </a>
+            <figcaption>{t.mapCaption}</figcaption>
+          </figure>
+          <div className="overview-copy">
+            <p className="overview-text">{t.overviewText}</p>
+            <h4>{t.boundariesTitle}</h4>
+            <ul className="boundary-grid">
+              {t.boundaries.map((b, i) => {
+                const Arrow = BOUNDARY_ARROWS[i]
+                return (
+                  <li className="boundary-card" key={b.direction}>
+                    <span className="boundary-dir"><Arrow size={14} strokeWidth={2.2} /> {b.direction}</span>
+                    <b>{b.profile}</b>
+                  </li>
+                )
+              })}
+            </ul>
+            <p className="boundary-source">{t.boundarySource}</p>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Where the name comes from */}
+      <section className="info-section">
+        <div className="info-head">
+          <span className="eyebrow">{t.nameEyebrow}</span>
+          <h3><Rich text={t.nameTitle} /></h3>
+        </div>
+        <p className="info-lead">{t.nameLead}</p>
+        <ol className="name-grid">
+          {t.names.map((n, i) => (
+            <li className="name-card" key={n.title}>
+              <span className="name-number">0{i + 1}</span>
+              <h4>{n.title}</h4>
+              <p>{n.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* 4. Timeline */}
       <section className="info-section">
         <div className="info-head">
           <span className="eyebrow">{t.timelineEyebrow}</span>
@@ -47,7 +103,28 @@ export function InfoHistory({ go }: { go: (page: PageId) => void }) {
         </ol>
       </section>
 
-      {/* 3. Good to know — practical info cards */}
+      {/* 5. Historic houses — text + photo strip */}
+      <section className="info-section">
+        <div className="info-head">
+          <span className="eyebrow">{t.housesEyebrow}</span>
+          <h3><Rich text={t.housesTitle} /></h3>
+        </div>
+        <div className="houses-intro">
+          <p>{t.housesText}</p>
+        </div>
+        <div className="houses-strip">
+          {t.housePhotos.map((photo, i) => (
+            <figure key={HOUSE_PHOTOS[i]} className="houses-photo">
+              <div className="houses-photo-frame">
+                <img src={HOUSE_PHOTOS[i]} alt={photo.alt} loading="lazy" />
+              </div>
+              <figcaption><span>0{i + 1}</span>{photo.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      {/* 6. Good to know — practical info cards */}
       <section className="info-section">
         <div className="info-head">
           <span className="eyebrow">{t.practicalEyebrow}</span>
@@ -68,7 +145,7 @@ export function InfoHistory({ go }: { go: (page: PageId) => void }) {
         </div>
       </section>
 
-      {/* 4. Find us — small map + contact details (like the reference site's "Temukan Kami") */}
+      {/* 7. Find us — small map + contact details (like the reference site's "Temukan Kami") */}
       <section className="info-section">
         <div className="info-head">
           <span className="eyebrow">{t.findEyebrow}</span>
@@ -106,7 +183,7 @@ export function InfoHistory({ go }: { go: (page: PageId) => void }) {
         </div>
       </section>
 
-      {/* 5. Etiquette — kept from the original page */}
+      {/* 8. Etiquette — kept from the original page */}
       <div className="visit-etiquette">
         <span className="eyebrow">{t.etiquetteEyebrow}</span>
         <div><h3>{t.etiquetteTitle}</h3><p>{t.etiquetteText}</p></div>

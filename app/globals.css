@@ -524,3 +524,70 @@ input,button{font-family:var(--sans)}
   .dark .nav-link{border-color:#27403f}
   .nav-link.active:after{display:none}
 }
+
+/* Information & history — overview map, boundaries, name stories, historic houses */
+.info-lead{font-size:15px;line-height:1.75;color:#537b77;margin:22px 0 0;max-width:620px}
+.overview-layout{display:grid;grid-template-columns:1.25fr 1fr;gap:36px;margin-top:24px;align-items:start}
+.overview-map{margin:0}
+.overview-map a{display:block}
+.overview-map img{display:block;width:100%;height:auto}
+.overview-map figcaption{font-size:12px;color:#65827e;margin:10px 4px 0}
+.overview-text{font-size:15px;line-height:1.75;color:#537b77;margin:0 0 26px}
+.overview-copy h4{font:20px Georgia,serif;margin:0 0 12px;color:#006d6f}
+.boundary-grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.boundary-card{display:flex;flex-direction:column;gap:6px;padding:16px 16px 15px;border:1px solid var(--border);border-radius:12px;background:var(--card)}
+.boundary-dir{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#ff6f61}
+.boundary-dir svg{width:22px;height:22px;padding:4px;border-radius:999px;background:rgba(255,111,97,.12)}
+.boundary-card b{font:16px/1.35 Georgia,serif;font-weight:400;color:#006d6f}
+.boundary-source{font-size:12px;line-height:1.6;color:#7a948f;margin:12px 2px 0}
+.name-grid{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.name-card{padding:22px 20px;border:1px solid var(--border);border-radius:var(--r,14px);background:var(--card);color:#006d6f}
+.name-number{font:22px Georgia,serif;color:#ff6f61}
+.name-card h4{font:18px Georgia,serif;margin:12px 0 8px}
+.name-card p{font-size:14px;line-height:1.7;color:#537b77;margin:0}
+.houses-intro{margin-top:22px;max-width:760px}
+.houses-intro p{font-size:15px;line-height:1.75;color:#537b77;margin:0}
+.houses-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.houses-photo{margin:0}
+.houses-photo-frame{aspect-ratio:4/3;overflow:hidden;border-radius:var(--r,14px);background:var(--muted);box-shadow:var(--shadow-sm)}
+.houses-photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.houses-photo:hover img{transform:scale(1.04)}
+.houses-photo figcaption{display:flex;gap:10px;align-items:baseline;margin-top:12px;font:15px/1.4 Georgia,serif;color:#006d6f}
+.houses-photo figcaption span{font-size:13px;color:#ff6f61}
+.dark .info-lead,.dark .overview-text,.dark .houses-intro p,.dark .name-card p{color:#9dbab5}
+.dark .overview-copy h4,.dark .name-card{color:#e8e2d2}
+.dark .overview-map figcaption{color:#8fb0aa}
+.dark .boundary-card b,.dark .houses-photo figcaption{color:#e8e2d2}
+.dark .boundary-source{color:#8fb0aa}
+.dark .boundary-dir,.dark .name-number{color:#ff8a7e}
+@media(max-width:1050px){.name-grid{grid-template-columns:repeat(2,1fr)}.overview-layout{grid-template-columns:1fr;gap:20px}}
+@media(max-width:760px){.houses-strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-right:-6%;padding-right:6%;padding-bottom:6px;scrollbar-width:none}.houses-strip::-webkit-scrollbar{display:none}.houses-photo{flex:0 0 78%;scroll-snap-align:start}}
+@media(max-width:460px){.name-grid{grid-template-columns:1fr}.boundary-grid{grid-template-columns:1fr}.houses-photo{flex-basis:85%}}
+
+/* =====================================================================
+   Batik background accent (public/patterns/batik.png)
+   The PNG's transparency is used as a mask, so its colour comes from --batik-ink and
+   follows light/dark mode. Plain cream/dark areas show it; cards, photos
+   and tinted bands keep their own backgrounds and cover it.
+
+   Sides or whole page? Change --batik-fade:
+     sides  → the default below (fades out at --batik-edge)
+     whole  → linear-gradient(#000,#000)
+   ===================================================================== */
+:root{--batik-ink:#006d6f;--batik-opacity:.14;--batik-size:110px;
+  /* --batik-edge: where the pattern has fully faded out; kept inside the page's side margin so text never sits on it */
+  --batik-edge:12.5%;
+  --batik-fade:linear-gradient(90deg,#000 0,rgba(0,0,0,.9) calc(var(--batik-edge)*.35),rgba(0,0,0,.55) calc(var(--batik-edge)*.65),rgba(0,0,0,.2) calc(var(--batik-edge)*.88),transparent var(--batik-edge),
+    transparent calc(100% - var(--batik-edge)),rgba(0,0,0,.2) calc(100% - var(--batik-edge)*.88),rgba(0,0,0,.55) calc(100% - var(--batik-edge)*.65),rgba(0,0,0,.9) calc(100% - var(--batik-edge)*.35),#000 100%)}
+.dark{--batik-ink:#3dbca8;--batik-opacity:.1}
+.site-shell{position:relative;isolation:isolate}
+.site-shell::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:var(--batik-ink);opacity:var(--batik-opacity);
+  -webkit-mask-image:url('/patterns/batik.png'),var(--batik-fade);mask-image:url('/patterns/batik.png'),var(--batik-fade);
+  -webkit-mask-size:var(--batik-size) var(--batik-size),100% 100%;mask-size:var(--batik-size) var(--batik-size),100% 100%;
+  -webkit-mask-repeat:repeat,no-repeat;mask-repeat:repeat,no-repeat;
+  -webkit-mask-composite:source-in;mask-composite:intersect}
+/* let the pattern show through the plain page sections (they matched the page colour anyway) */
+.site-shell .section-pad,.site-shell .page-content{background:transparent}
+@media(max-width:1050px){:root{--batik-edge:8.5%}}
+@media(max-width:760px){:root{--batik-size:84px;--batik-edge:6.5%}}
