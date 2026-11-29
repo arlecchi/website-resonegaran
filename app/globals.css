@@ -479,3 +479,24 @@ input,button{font-family:var(--sans)}
 .map-note{text-align:left;line-height:1.6;margin-top:14px}
 @media(max-width:760px){.map-embed{min-height:340px}.map-aside .full-button{margin-top:0}}
 @media(max-width:460px){.map-embed{min-height:290px}}
+
+/* --- Hero caption: wrap instead of overflowing on narrow phones ------ */
+.hero-caption .hero-coords{opacity:1;white-space:nowrap}
+@media(max-width:760px){
+  .hero-caption{white-space:normal;flex-wrap:wrap;justify-content:center;text-align:center;width:calc(100% - 32px);row-gap:6px;font-size:10px;letter-spacing:.1em}
+  .hero-caption .hero-sep{display:none}
+  .hero-caption .hero-coords{flex-basis:100%}
+}
+
+/* --- Footer: brand + tagline on the left, socials on one row --------- */
+.footer{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand socials" "tag socials" "copy copy";column-gap:48px;row-gap:20px;align-items:start}
+.footer>.footer-brand{grid-area:brand;justify-self:start}
+.footer>p{grid-area:tag;grid-column:auto;grid-row:auto;margin:0}
+.footer>.footer-socials{grid-area:socials;justify-self:end;align-self:center;flex-wrap:nowrap;gap:12px}
+.footer>.copyright{grid-area:copy}
+.footer-social-link{padding:10px 16px;gap:9px;white-space:nowrap}
+@media(max-width:760px){
+  .footer{grid-template-columns:1fr;grid-template-areas:"brand" "tag" "socials" "copy";row-gap:22px}
+  .footer>.footer-socials{justify-self:start;align-self:start;flex-wrap:wrap;gap:10px}
+  .footer-social-link{padding:9px 14px}
+}
