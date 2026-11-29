@@ -856,8 +856,17 @@ const wellnessWithinWalkingDistancePost = {
       heading: "Terban has the spots, close by",
       paragraphs: [
         "Terban sits between UGM, Kotabaru and Samirono, and that location gives it something many neighbourhoods lack: nine yoga, pilates and fitness studios within a short walk or ride. Whether you want a women-only circuit class, a hot mat session or a private reformer lesson, there is likely an option nearby.",
-        "Prices and schedules change, so check each studio's Instagram or WhatsApp before you go.",
       ],
+      table: {
+        headers: ["STUDIO", "AREA", "WHAT THEY OFFER"],
+        rows: [
+          ["Bellina Studio", "Terban", "Pilates, yoga, zumba and aerobics (women only)"],
+          ["Amber Pilates", "Terban", "Hot mat and reformer pilates"],
+          ["Curves Terban", "Terban", "Strength and cardio circuit training (women only)"],
+          ["Lima Svara", "Terban", "Yoga and movement classes"],
+        ],
+      },
+      afterTable: ["Prices and schedules change, so check each studio's Instagram or WhatsApp before you go."],
     },
     {
       heading: "Getting started",
