@@ -19,7 +19,8 @@ import { InfoHistory } from "@/components/info-history"
 import { BlogCards } from "@/components/blog-cards"
 import { SocialLinks } from "@/components/social-links"
 
-const img = (id: string, width = 1200) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=85`
+// Local files in /public (paths starting with "/") are used as-is; anything else is an Unsplash photo id.
+const img = (id: string, width = 1200) => id.startsWith("/") ? id : `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${width}&q=85`
 const pad = (n: number) => String(n).padStart(2, "0") // 1 → "01"
 
 export default function Page() {

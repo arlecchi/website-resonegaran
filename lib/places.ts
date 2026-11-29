@@ -34,21 +34,21 @@ export function mapLinks(lat: number, lng: number, zoom = 15, mapQuery?: string)
 const locations: PlaceLocation[] = [
   {
     slug: "museum-tni-ad",
-    image: "photo-1518005020951-eccb494ad742",
+    image: "/images/museum-tni.jpg",
     lat: -7.78293,
     lng: 110.37514,
     mapQuery: "Museum Pusat TNI AD Dharma Wiratama, Jl. Jenderal Sudirman No. 75, Yogyakarta",
   },
   {
     slug: "batik-sekar-rinonce",
-    image: "photo-1528459801416-a9e53bbf4e17",
+    image: "/images/sekar-rinonce.jpg",
     lat: VILLAGE.lat,
     lng: VILLAGE.lng,
     mapQuery: "Batik Sekar Rinonce, Gg. Resonegaran GK No. 5/1296, Yogyakarta",
   },
   {
     slug: "sardjito-jamu",
-    image: "photo-1566127992631-137a642a90f4",
+    image: "/images/rumah-sardjito.jpg",
     lat: VILLAGE.lat,
     lng: VILLAGE.lng,
     mapQuery: "Rumah Prof. Sardjito, Jl. Cik Di Tiro No. 16, Terban, Yogyakarta",
