@@ -13,9 +13,11 @@ import { placesContent } from "@/content/places"
 import { mapContent } from "@/content/map"
 import { tours } from "@/content/tours"
 import { info } from "@/content/info"
+import { safety } from "@/content/safety"
 import { blogs } from "@/content/blogs"
 import { VillageMap } from "@/components/village-map"
 import { InfoHistory } from "@/components/info-history"
+import { HealthSafety } from "@/components/health-safety"
 import { BlogCards } from "@/components/blog-cards"
 import { SocialLinks } from "@/components/social-links"
 
@@ -45,6 +47,7 @@ export default function Page() {
   const tPlaces = useContent(placesContent)
   const tMap = useContent(mapContent)
   const tTours = useContent(tours)
+  const tSafety = useContent(safety)
   const tInfo = useContent(info)
   const tBlogs = useContent(blogs)
 
@@ -67,7 +70,7 @@ export default function Page() {
           <div className="hero-photo" />
           <div className="hero-shade" />
           <div className="hero-content"><div className="eyebrow light"><span/> {tProfile.heroEyebrow}</div><h1><Rich text={tProfile.heroTitle}/></h1><p>{tProfile.heroText}</p><div className="hero-actions"><button className="button cream" onClick={() => go("places")}>{tProfile.heroExplore} <ArrowRight size={16}/></button><button className="text-link light-link" onClick={() => go("info")}>{tProfile.heroAbout} <ArrowDown size={15}/></button></div></div>
-          <div className="hero-caption"><MapPin size={14}/> {tProfile.heroCaption} <span className="hero-sep">·</span> <span className="hero-coords">7° 48′ S, 110° 22′ E</span></div><div className="hero-number">01 <i/> 06</div>
+          <div className="hero-caption"><MapPin size={14}/> {tProfile.heroCaption} <span className="hero-sep">·</span> <span className="hero-coords">7° 48′ S, 110° 22′ E</span></div><div className="hero-number">01 <i/> {pad(PAGES.length)}</div>
         </section>
         <section className="intro-section section-pad"><div className="section-kicker">{tProfile.introKicker} <span>{tProfile.introLabel}</span></div><div className="intro-grid"><h2><Rich text={tProfile.introTitle}/></h2><div><p className="intro-copy">{tProfile.introText}</p><p className="muted-copy">{tProfile.introMuted}</p><button className="under-link" onClick={() => go("info")}>{tProfile.introLink} <ArrowRight size={15}/></button></div></div></section>
         <section className="feature-band"><div className="feature-image"/><div className="feature-copy"><span className="eyebrow">{tProfile.featureEyebrow}</span><h2><Rich text={tProfile.featureTitle}/></h2><p>{tProfile.featureText}</p><button className="button dark-button" onClick={() => go("tours")}>{tProfile.featureButton} <ArrowRight size={16}/></button></div></section>
@@ -103,6 +106,9 @@ export default function Page() {
 
       {/* 06 — BLOGS · text in content/blogs.ts */}
       {active === "blogs" && <PageFrame go={go} kicker={tBlogs.kicker} title={tBlogs.title} lead={tBlogs.lead} number="06"><BlogCards posts={tBlogs.posts} readStory={tBlogs.readStory}/><div className="blog-signoff"><span className="eyebrow">{tBlogs.signoffEyebrow}</span><h3>{tBlogs.signoffTitle}</h3><p>{tBlogs.signoffText}</p><button className="button dark-button" onClick={()=>go("profile")}>{tBlogs.signoffButton} <ArrowRight size={16}/></button></div></PageFrame>}
+
+      {/* 07 — HEALTH & SAFETY · text in content/safety.ts */}
+      {active === "safety" && <PageFrame go={go} kicker={tSafety.kicker} title={tSafety.title} lead={tSafety.lead} number="07"><HealthSafety/></PageFrame>}
     </main>
   )
 }
@@ -115,5 +121,5 @@ function LanguageToggle({label}:{label:string}){
   </button>
 }
 
-function PageFrame({kicker,title,lead,number,children,go}:{kicker:string,title:string,lead:string,number:string,children:React.ReactNode,go:(page:PageId)=>void}){return <><section className="page-heading"><div className="eyebrow"><span/>{kicker}</div><div className="heading-grid"><h1><Rich text={title}/></h1><p>{lead}</p></div><span className="heading-number">{number} <i/> 06</span></section><section className="page-content">{children}</section><Footer go={go}/></>}
+function PageFrame({kicker,title,lead,number,children,go}:{kicker:string,title:string,lead:string,number:string,children:React.ReactNode,go:(page:PageId)=>void}){return <><section className="page-heading"><div className="eyebrow"><span/>{kicker}</div><div className="heading-grid"><h1><Rich text={title}/></h1><p>{lead}</p></div><span className="heading-number">{number} <i/> {pad(PAGES.length)}</span></section><section className="page-content">{children}</section><Footer go={go}/></>}
 function Footer({go}:{go:(page:PageId)=>void}){const c = useContent(common); return <footer className="footer"><button className="brand footer-brand" onClick={() => go("profile")} aria-label={c.homeLabel}><img className="brand-logo" src="/kastaraya-logo.png" alt={c.logoAlt}/></button><p><Rich text={c.footerTagline}/></p><SocialLinks/><span className="copyright">{c.copyright}</span></footer>}

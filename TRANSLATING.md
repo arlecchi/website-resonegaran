@@ -14,6 +14,7 @@ version side by side, so you never have to touch the layout code to change words
 | 04 Tour plans            | `content/tours.ts`    |              |
 | 05 Information & history | `content/info.ts`     |              |
 | 06 Blogs                 | `content/blogs.ts`    |              |
+| 07 Health & safety       | `content/safety.ts`   |              |
 | Menu, top bar, footer    | `content/common.ts`   | shared, so tell the other person before you change it |
 
 > `content/places.ts` also holds the names and descriptions of the places. The Map, Tour plans and

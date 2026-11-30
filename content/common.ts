@@ -9,11 +9,12 @@ export const common = defineContent({
     // Menu labels. Don't rename the keys on the left (profile, places, …) — only the text.
     nav: {
       profile: "Profile",
-      places: "Places to visit",
+      places: "Places",
       map: "Map",
-      tours: "Tour plans",
-      info: "Information & history",
+      tours: "Tours",
+      info: "Info & history",
       blogs: "Blogs",
+      safety: "Health & safety",
     },
     planVisit: "Plan your visit",
     homeLabel: "Kastaraya home",
@@ -30,11 +31,12 @@ export const common = defineContent({
   id: {
     nav: {
       profile: "Profil",
-      places: "Tempat wisata",
+      places: "Destinasi",
       map: "Peta",
-      tours: "Rencana tur",
-      info: "Informasi & sejarah",
+      tours: "Tur",
+      info: "Info & sejarah",
       blogs: "Blog",
+      safety: "Kesehatan",
     },
     planVisit: "Rencanakan kunjungan",
     homeLabel: "Beranda Kastaraya",
@@ -50,6 +52,6 @@ export const common = defineContent({
   },
 })
 
-// The six pages, in menu order. Taken from the `nav` keys above.
+// The seven pages, in menu order. Taken from the `nav` keys above.
 export type PageId = keyof typeof common.en.nav
 export const PAGES = Object.keys(common.en.nav) as PageId[]
