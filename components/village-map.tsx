@@ -7,7 +7,7 @@ import { mapContent } from "@/content/map"
 
 type Props = {
   selected: string | null // slug of the highlighted place, or null for "whole village"
-  onSelect: (slug: string | null) => void // tells the parent (app/page.tsx) to change the selection
+  onSelect: (slug: string | null) => void // tells the parent (components/site-page.tsx) to change the selection
 }
 
 export function VillageMap({ selected, onSelect }: Props) {

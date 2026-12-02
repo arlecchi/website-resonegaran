@@ -55,3 +55,4 @@ export const common = defineContent({
 // The seven pages, in menu order. Taken from the `nav` keys above.
 export type PageId = keyof typeof common.en.nav
 export const PAGES = Object.keys(common.en.nav) as PageId[]
+

@@ -5,12 +5,11 @@ import Link from "next/link"
 import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react"
 import { useTheme } from "next-themes"
 import { common, PAGES, type PageId } from "@/content/common"
+import { pageHref } from "@/content/slugs"
 import { useContent, useLanguage } from "@/lib/i18n"
 import { SocialLinks } from "@/components/social-links"
 
-function sectionHref(page: PageId) {
-  return page === "blogs" ? "/?section=blogs" : `/?section=${page}`
-}
+const sectionHref = pageHref
 
 export function BlogSiteHeader({ active = "blogs" }: { active?: PageId }) {
   const c = useContent(common)

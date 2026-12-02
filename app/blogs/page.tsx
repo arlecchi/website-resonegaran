@@ -1,5 +1,6 @@
-import { BlogArchive } from "@/components/blog-archive"
+import { SitePage } from "@/components/site-page"
 
+// /blogs — the Blogs section of the main site. Each story lives at /blogs/<story>.
 export default function BlogsPage() {
-  return <BlogArchive />
+  return <SitePage active="blogs"/>
 }
