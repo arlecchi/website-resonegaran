@@ -2,7 +2,7 @@
 
 // Page 07 — Health & Safety. Text and data live in content/safety.ts.
 // One scrolling page, in this order:
-//   quick actions → emergency banner → map → healthcare directory → visitor guidance → heat safety → sources
+//   quick actions → emergency banner → map → healthcare directory → visitor guidance → heat safety → instagram → sources
 // Built from shadcn/ui pieces (components/ui/*). Full facility details open in a dialog.
 
 import { useState } from "react"
@@ -12,7 +12,7 @@ import {
   Siren, Stethoscope, Sun,
 } from "lucide-react"
 import {
-  facilities, hotlines, HSE_MAP, LAST_REVIEWED, localServices, safety, sourceLinks,
+  facilities, hotlines, HSE_MAP, INSTAGRAM_POSTS, INSTAGRAM_PROFILE, LAST_REVIEWED, localServices, safety, sourceLinks,
   type ContactKind, type FacilityCategory, type FacilityId, type HotlineId,
 } from "@/content/safety"
 import { useContent, useLanguage } from "@/lib/i18n"
@@ -265,6 +265,27 @@ export function HealthSafety() {
             </div>
             <p className="hs-alert"><AlertTriangle /> {t.heatDanger}</p>
           </div>
+        </div>
+      </section>
+
+      {/* ── Instagram posts ────────────────────────────────────────── */}
+      <section id="hs-instagram" className="hs-section">
+        <SectionHead eyebrow={t.instagramEyebrow} number="04" title={t.instagramTitle}>
+          <Button variant="outline" className="w-fit rounded-full" {...linkProps(INSTAGRAM_PROFILE)}>
+            {t.instagramOpen} <ArrowUpRight />
+          </Button>
+        </SectionHead>
+        <p className="hs-intro">{t.instagramIntro}</p>
+        <div className="hs-insta">
+          {INSTAGRAM_POSTS.map((code, i) => (
+            <iframe
+              key={code}
+              src={`https://www.instagram.com/p/${code}/embed/captioned/`}
+              title={`${t.instagramPost} ${i + 1}`}
+              loading="lazy"
+              allowFullScreen
+            />
+          ))}
         </div>
       </section>
 

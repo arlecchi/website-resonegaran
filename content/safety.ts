@@ -25,6 +25,14 @@ export const HSE_MAP = {
   open: "https://www.google.com/maps/d/viewer?mid=1BmtB7v3a6I0oc2ldfJFod8wivomAHeU",
 }
 
+/** Instagram posts from @kastaraya shown on the page. Add or remove post codes (the part after /p/ in the link). */
+// Order = grid order, left to right then top to bottom (3 per row on wide screens).
+export const INSTAGRAM_POSTS = [
+  "DgBrwwCkwIW", "DgBrHq_E0VW", "DgBqibQk8rn", // top row
+  "Df_IHAEEwkn", "Df_HiXWE2em", "Df_CUOWTiqX", // bottom row
+]
+export const INSTAGRAM_PROFILE = "https://www.instagram.com/kastaraya"
+
 export type FacilityCategory = "puskesmas" | "hospital" | "clinic" | "pharmacy"
 
 /**
@@ -399,6 +407,13 @@ export const safety = defineContent({
     heatSigns: ["Dizziness", "Weakness", "Headache", "Nausea"],
     heatDanger: "Confusion, collapse, or fainting is an emergency — call 119 and start cooling the person.",
 
+    // Instagram posts
+    instagramEyebrow: "FROM OUR INSTAGRAM",
+    instagramTitle: "Health & safety updates",
+    instagramIntro: "Posts from @kastaraya about staying healthy and safe in Kampung Wisata Terban.",
+    instagramOpen: "Follow @kastaraya",
+    instagramPost: "Instagram post",
+
     // Footer of the page
     sourcesTitle: "Sources & updates",
     sourcesLastReviewed: "Last reviewed",
@@ -558,6 +573,12 @@ export const safety = defineContent({
     heatSignsLabel: "Berhenti dan dinginkan tubuh jika mengalami",
     heatSigns: ["Pusing", "Lemas", "Sakit kepala", "Mual"],
     heatDanger: "Kebingungan, kolaps, atau pingsan adalah keadaan darurat — hubungi 119 dan mulai dinginkan tubuhnya.",
+
+    instagramEyebrow: "DARI INSTAGRAM KAMI",
+    instagramTitle: "Info kesehatan & keselamatan",
+    instagramIntro: "Unggahan dari @kastaraya tentang menjaga kesehatan dan keselamatan di Kampung Wisata Terban.",
+    instagramOpen: "Ikuti @kastaraya",
+    instagramPost: "Unggahan Instagram",
 
     sourcesTitle: "Sumber & pembaruan",
     sourcesLastReviewed: "Terakhir diperiksa",
